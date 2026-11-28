@@ -114,11 +114,21 @@ def carbon(repo: Path) -> dict:
     total = sum(row["n"] for row in years)
     check(total == 2876, f"auctions sum to 2,876 (found {total})")
     test = signal["test_chosen"]
+    # The platform control of question 3, post hoc (added to the repository on 28 November 2026)
+    control = json.loads((repo / "results/platform_control.json").read_text(encoding="utf-8"))
+    controlled, by_year = control["test_2021_2026"], control["test_leave_one_year_out"]
+    weakest = min(by_year, key=lambda y: abs(by_year[y]["without_year"]["t_hac"]))
+    check(abs(by_year[weakest]["without_year"]["t_hac"]) < 1
+          and sum(abs(v["without_year"]["t_hac"]) < 1.6 for v in by_year.values()) == 1,
+          "the controlled result rests on one year")
     return {
         "auctions": total,
         "years": years,
         "test": {"t": round(test["t_hac"], 2), "p": round(test["p_hac"], 2), "n": test["n"],
                  "train": signal["design"]["train"], "test": signal["design"]["test"]},
+        "control": {"t": round(controlled["t_hac"], 2), "p": round(controlled["p_hac"], 3),
+                    "design_diff": round(test["high_minus_low"], 2), "diff": round(controlled["high_minus_low"], 2),
+                    "year": int(weakest), "t_without": round(by_year[weakest]["without_year"]["t_hac"], 2)},
     }
 
 
@@ -201,6 +211,17 @@ def spread(repo: Path) -> dict:
     ]
     check(path[-1]["m"] == main["fin"], "path ends on the final month")
     check(abs(path[-1]["o"] - main["variation_observee_pb"]) < 0.05, "path ends on the observed change")
+    # The placebos, out of plan (added to the repository on 28 November 2026)
+    placebo = json.loads((repo / "resultats/placebo.json").read_text(encoding="utf-8"))
+    dates, widened = placebo["par_dates_france"]["h29"], placebo["etalonnage"]["principal"]
+    belgium = placebo["par_pays_contre_les_sept_autres_pairs"]["BE"]
+    check(dates["max_abs_propre_pb"] < main["part_propre_pb"], "no placebo date reaches the French part")
+    check(widened["ic95_etalonne_pb"][0] > 0 and widened["ic95_centile_empirique_pb"][0] > 0,
+          "zero stays outside the widened intervals")
+    check(belgium["exclut_zero"] and not belgium["exclut_zero_apres_elargissement"],
+          "Belgium's nominal interval excludes zero, its widened one does not")
+    check(dates["part_exclut_zero_apres_elargissement"] > 0.05, "the widened interval is still too narrow")
+    check(round(belgium["part_propre_pb"] / main["part_propre_pb"], 1) == 0.5, "Belgium's part is half the French one")
     return {
         "base_month": main["base"], "end_month": main["fin"],
         "base": main["ecart_base_pb"], "end": main["ecart_fin_pb"],
@@ -208,6 +229,12 @@ def spread(repo: Path) -> dict:
         "own": round(main["part_propre_pb"], 1), "common": round(main["part_commune_pb"], 1),
         "ci": [round(v, 1) for v in main["ic95_pb"]],
         "path": path,
+        "placebo": {"bases": dates["bases"], "first": dates["premiere_base"][:4], "last": dates["derniere_base"][:4],
+                    "rejected": round(100 * dates["part_exclut_zero"]), "max": round(dates["max_abs_propre_pb"]),
+                    "non_overlapping": dates["fenetres_sans_chevauchement"],
+                    "widened": [round(v) for v in widened["ic95_etalonne_pb"]],
+                    "empirical": [round(v) for v in widened["ic95_centile_empirique_pb"]],
+                    "belgium": round(belgium["part_propre_pb"]), "belgium_ci": [round(v) for v in belgium["ic95_pb"]]},
     }
 
 
@@ -217,7 +244,8 @@ def prose(out: dict) -> list[str]:
     whole = elec["battery"]["all"]
     peak = max(carbon_["years"], key=lambda row: row["med"])
     last = carbon_["years"][-1]
-    test = carbon_["test"]
+    test, control = carbon_["test"], carbon_["control"]
+    placebo = oat["placebo"]
     return [
         f"R² of {elec['model']['r2']:.2f}",
         f"adds {elec['model']['heat']:.2f} GW",
@@ -228,6 +256,9 @@ def prose(out: dict) -> list[str]:
         f"peaks at {peak['med']:.2f} in {peak['y']}",
         f"falls to {last['med']:.2f} in {last['y']}",
         f"t = {test['t']:.2f}, p = {test['p']:.2f}",
+        f"t = {control['t']:.2f} (p = {control['p']:.3f})",
+        f"t = {control['t_without']:.2f} without the {control['year']} auctions",
+        f"(+{control['design_diff']:.2f}% without the control, +{control['diff']:.2f}% with it)",
         f"{regime['days']:,} out-of-sample days",
         f"{regime['models'][0]['bal']}% balanced accuracy",
         f"against {regime['rules'][0]['bal']}%",
@@ -235,6 +266,13 @@ def prose(out: dict) -> list[str]:
         f"from {round(oat['base'])} to {round(oat['end'])} bp",
         f"{round(oat['own'])} bp [{round(oat['ci'][0])}; {round(oat['ci'][1])}]",
         f"fallen by {round(-oat['common'])} bp",
+        f"{placebo['bases']} earlier base dates, {placebo['first']}–{placebo['last']}",
+        f"excluding zero {placebo['rejected']}% of the time instead of 5%",
+        f"the interval is about [{placebo['widened'][0]}; {placebo['widened'][1]}]",
+        f"[{placebo['empirical'][0]}; {placebo['empirical'][1]}] with the placebo's own 95th percentile",
+        f"the {placebo['bases']} windows overlap and only {placebo['non_overlapping']} of them do not",
+        f"No earlier date reaches {round(oat['own'])} bp (at most {placebo['max']} in absolute value)",
+        f"+{placebo['belgium']} bp [{placebo['belgium_ci'][0]}; {placebo['belgium_ci'][1]}]",
     ]
 
 
@@ -246,10 +284,11 @@ def main() -> None:
     readers = {
         "electricite-france": ("elec", electricity,
                                ["resultats/consommation.json", "resultats/batterie.json"]),
-        "encheres-carbone": ("carbon", carbon, ["results/demand.json", "results/cover_signal.json"]),
+        "encheres-carbone": ("carbon", carbon, ["results/demand.json", "results/cover_signal.json",
+                                                "results/platform_control.json"]),
         "regime-lab": ("regime", regimes,
                        ["docs/artifacts/etats_hors_echantillon.csv", "docs/artifacts/temoin_nber.txt"]),
-        "ecart-oat-bund": ("oat", spread, ["resultats/decomposition.json"]),
+        "ecart-oat-bund": ("oat", spread, ["resultats/decomposition.json", "resultats/placebo.json"]),
     }
     out = {"built": dt.date.today().isoformat(), "sources": {}}
     for name, (key, reader, files) in readers.items():

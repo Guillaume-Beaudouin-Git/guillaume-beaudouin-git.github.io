@@ -138,14 +138,14 @@
 
   <div class="block">
     <h3>Does the cover ratio predict prices?</h3>
-    <p>The question: does a low or high cover ratio announce the change in the clearing price over the next auctions? The variant was chosen on 2014–2020 and judged once on 2021–2026. The out-of-sample test finds no evidence that it does (t = 0.92, p = 0.36), which is not evidence of no effect: the test is too imprecise to rule out a difference of half a percent per auction, about a fifth of the typical change between two auctions.</p>
+    <p>The question: does a low or high cover ratio announce the change in the clearing price over the next auctions? The variant was chosen on 2014–2020 and judged once on 2021–2026. The out-of-sample test finds no evidence that it does (t = 0.92, p = 0.36), which is not evidence of no effect: the test is too imprecise to rule out a difference of half a percent per auction, about a fifth of the typical change between two auctions. A control for the auction platform, chosen after these results, gives t = 1.98 (p = 0.047), and t = 0.19 without the 2022 auctions: one post hoc test that rests on one year, so not evidence of an effect. The answer is undetermined.</p>
   </div>
 
   <div class="limits">
     <h3>What this does not show</h3>
     <ul>
       <li>The cover ratio divides by the volume offered, which policy sets: the same bids give a higher ratio when less is offered. Its peak, 2014, is the full year with the smallest volume offered.</li>
-      <li>The test pools the platforms: on 2021–2026, German auctions are 56% of the high-cover auctions of the chosen variant (21% of all), a share measured after the test; a gap in clearing level between platforms enters the measured difference, and can hide a signal as well as create one.</li>
+      <li>The test pools the platforms: on 2021–2026, German auctions are 56% of the high-cover auctions of the chosen variant (21% of all), a share measured after the test; a gap in clearing level between platforms enters the measured difference, and can hide a signal as well as create one. The post hoc control above finds that here the gap lowers the measured difference (+0.28% without the control, +0.63% with it), on a result that rests on 2022.</li>
       <li>“The next auctions” is not a fixed length of time: successive auctions are a day apart most of the time, but several days apart across a weekend and several weeks apart across the year-end break. The test treats all these changes alike.</li>
       <li>The design was committed six minutes before the results, in a commit that already held the test script: a commitment, not a proof that no test-year result had been seen.</li>
       <li>The changes in volume are described, not decomposed into backloading, reserve intake or other policy decisions.</li>
@@ -218,7 +218,8 @@
     <h3>What this does not show</h3>
     <ul>
       <li>The counterfactual is an assumption: that France would have followed its peers with its 2019–2024 sensitivity and no drift of its own. No robustness variant tests it. Before May 2024 the French spread was already rising 0.48 bp a month faster than the model explained; continued, that drift would account for 14 bp of the 100.</li>
-      <li>The interval is nominal: 95% under the model's assumptions, including a constant residual variance. Longer estimation windows widen it to [59; 140] and [52; 147].</li>
+      <li>The interval is nominal: 95% under the model's assumptions, including a constant residual variance. Longer estimation windows widen it to [59; 140] and [52; 147]. A placebo added after the results, on 216 earlier base dates, 2004–2021, finds the same method excluding zero 11% of the time instead of 5%; widened by the spread of that placebo, the interval is about [59; 141], still too narrow, and [40; 159] with the placebo's own 95th percentile. Zero stays out. These are orders of magnitude, not new 95% intervals: the 216 windows overlap and only 8 of them do not. No earlier date reaches 100 bp (at most 80 in absolute value).</li>
+      <li>Treated like France against the seven other peers, Belgium has a part of its own too, half the French one: +48 bp [12; 83] on the nominal interval; widened by its own placebo, its interval contains zero.</li>
       <li>More than half of the French part came in September and October 2026, and the October French yield has not been checked against a daily source.</li>
       <li>It is a lower bound if French stress spilled over to the peers, and it is not a pure default premium.</li>
       <li>The plan was committed before the decomposition, with the raw spreads already seen: a commitment, not a proof.</li>

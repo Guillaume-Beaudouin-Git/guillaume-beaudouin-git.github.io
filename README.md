@@ -25,13 +25,18 @@ The script refuses to write when a check fails:
 - the recession months used for the shading give the 435 recession days and, for each of the five models, the
   balanced accuracy that regime-lab publishes in `docs/artifacts/temoin_nber.txt`;
 - the path of the OAT-Bund decomposition ends on the published change;
-- sixteen sentences of `index.html` that repeat a figure of the result files still match the data (the list is in
-  `prose()`).
+- the post hoc platform control of encheres-carbone (added on 28 November 2026) still rests on one year: leaving out
+  that year brings |t| below 1, leaving out any other keeps it above 1.6;
+- the OAT-Bund placebos (added to that repository on 28 November 2026) still say what the page says of them: no
+  earlier date reaches the French part, zero stays outside the widened intervals, which remain too narrow, and
+  Belgium's part is half the French one, with an interval that excludes zero before widening and not after;
+- twenty-six sentences of `index.html` that repeat a figure of the result files still match the data (the list is
+  in `prose()`).
 
 The last check is there because the page copies figures that live elsewhere. When a study is re-run, run the script
 again: if one of those figures has moved, it names the sentences to rewrite. The other figures in the text of the
-page (the limits listed under each project, for instance) are quoted from the READMEs and are not checked by the
-script: re-read them against the README when it changes.
+page (most of those in the limits listed under each project, for instance) are quoted from the READMEs and are not
+checked by the script: re-read them against the README when it changes.
 
 ```
 git clone https://github.com/Guillaume-Beaudouin-Git/electricite-france clones/electricite-france
@@ -72,5 +77,5 @@ License 1.1 (texts in the same folder).
 
 ## How this repository was built
 
-The page, the script and this README were written and reviewed by AI coding agents (Claude Code) under the direction
-of Guillaume Beaudouin; he sets the objective and the validation rules, and decides what is kept.
+I create and manage AI coding agents that write and review the code; I set the objective and the validation rules,
+and decide what is kept. The agents are Claude Code sessions; here they also wrote the page and this README.

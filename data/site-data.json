@@ -2,7 +2,7 @@
  "built": "2026-11-28",
  "sources": {
   "electricite-france": {
-   "commit": "cfa7be1",
+   "commit": "74ac245",
    "date": "2026-11-28",
    "files": [
     "resultats/consommation.json",
@@ -10,11 +10,12 @@
    ]
   },
   "encheres-carbone": {
-   "commit": "2120ffd",
+   "commit": "2b49363",
    "date": "2026-11-28",
    "files": [
     "results/demand.json",
-    "results/cover_signal.json"
+    "results/cover_signal.json",
+    "results/platform_control.json"
    ]
   },
   "regime-lab": {
@@ -26,10 +27,11 @@
    ]
   },
   "ecart-oat-bund": {
-   "commit": "16e4943",
+   "commit": "a2e7714",
    "date": "2026-11-28",
    "files": [
-    "resultats/decomposition.json"
+    "resultats/decomposition.json",
+    "resultats/placebo.json"
    ]
   }
  },
@@ -334,6 +336,14 @@
     "2021-01-01",
     "2026-11-20"
    ]
+  },
+  "control": {
+   "t": 1.98,
+   "p": 0.047,
+   "design_diff": 0.28,
+   "diff": 0.63,
+   "year": 2022,
+   "t_without": 0.19
   }
  },
  "regime": {
@@ -2406,6 +2416,27 @@
     "lo": 73.0,
     "hi": 126.2
    }
-  ]
+  ],
+  "placebo": {
+   "bases": 216,
+   "first": "2004",
+   "last": "2021",
+   "rejected": 11,
+   "max": 80,
+   "non_overlapping": 8,
+   "widened": [
+    59,
+    141
+   ],
+   "empirical": [
+    40,
+    159
+   ],
+   "belgium": 48,
+   "belgium_ci": [
+    12,
+    83
+   ]
+  }
  }
 }
