@@ -20,7 +20,7 @@
 
 <header class="top">
   <h1>Guillaume Beaudouin</h1>
-  <p class="intro">Master's student in economic and financial engineering at Université de Rennes, working on energy and carbon markets, market regimes and systematic trading research.</p>
+  <p class="intro">Master's student in economic and financial engineering at Université de Rennes, working on energy and carbon markets, market regimes, rates and sovereign spreads, and systematic trading research.</p>
   <p class="avail"><strong>Available</strong> from 22 February 2027 for a six-month end-of-studies internship, in France or abroad.</p>
   <p class="links">
     <a href="https://github.com/Guillaume-Beaudouin-Git">GitHub</a>
@@ -138,13 +138,16 @@
 
   <div class="block">
     <h3>Does the cover ratio predict prices?</h3>
-    <p>The question: does a low or high cover ratio announce the change in the clearing price over the next auctions? The variant was chosen on 2014–2020 and judged once on 2021–2026. The out-of-sample test finds no evidence that it does (t = 0.92, p = 0.36).</p>
+    <p>The question: does a low or high cover ratio announce the change in the clearing price over the next auctions? The variant was chosen on 2014–2020 and judged once on 2021–2026. The out-of-sample test finds no evidence that it does (t = 0.92, p = 0.36), which is not evidence of no effect: the test is too imprecise to rule out a difference of half a percent per auction, about a fifth of the typical change between two auctions.</p>
   </div>
 
   <div class="limits">
     <h3>What this does not show</h3>
     <ul>
       <li>The cover ratio divides by the volume offered, which policy sets: the same bids give a higher ratio when less is offered. Its peak, 2014, is the full year with the smallest volume offered.</li>
+      <li>The test pools the platforms: on 2021–2026, German auctions are 56% of the high-cover auctions of the chosen variant (21% of all), a share measured after the test; a gap in clearing level between platforms enters the measured difference, and can hide a signal as well as create one.</li>
+      <li>“The next auctions” is not a fixed length of time: successive auctions are a day apart most of the time, but several days apart across a weekend and several weeks apart across the year-end break. The test treats all these changes alike.</li>
+      <li>The design was committed six minutes before the results, in a commit that already held the test script: a commitment, not a proof that no test-year result had been seen.</li>
       <li>The changes in volume are described, not decomposed into backloading, reserve intake or other policy decisions.</li>
       <li>EEX runs the common auction platform and the auctions of Germany, Poland and Northern Ireland; auctions held on other platforms are not in these files. 2026 stops on 20 November.</li>
     </ul>
@@ -237,7 +240,7 @@
     <p class="links">
       <a href="https://github.com/Guillaume-Beaudouin-Git/proof-of-edge">The studies and their verdicts</a>
       <a href="https://guillaume-beaudouin-git.github.io/proof-of-edge/live/">The live record</a>
-      <a href="https://github.com/Guillaume-Beaudouin-Git/research-archive">The full working history</a>
+      <a href="https://github.com/Guillaume-Beaudouin-Git/research-archive">The research programme's history, main branch only, April to September 2026</a>
     </p>
   </div>
 </section>

@@ -10,8 +10,8 @@
    ]
   },
   "encheres-carbone": {
-   "commit": "82b753e",
-   "date": "2026-11-22",
+   "commit": "2120ffd",
+   "date": "2026-11-28",
    "files": [
     "results/demand.json",
     "results/cover_signal.json"
