@@ -165,7 +165,7 @@
 
   <div class="block">
     <p>Does a machine-learned regime model carry tradable information beyond a plain volatility measure? Five models are re-estimated 49 times walk-forward, under a point-in-time data contract, and label 6,377 out-of-sample days as calm or stress.</p>
-    <p>The Sparse Jump Model recognises NBER recessions with 93.2% balanced accuracy, against 84.0% for the best one-line volatility rule. It predicts volatility, not returns: none of the trading uses tested beats a one-line volatility rule. The negative result is the result.</p>
+    <p>The Sparse Jump Model recognises NBER recessions with 93.2% balanced accuracy, against 84.0% for the best of two 21-day volatility rules; an audit of 28 November 2026 finds that other one-line rules (a drawdown, a longer volatility window, a credit spread) reach 88 to 93%. It predicts volatility, not returns: none of the trading uses tested beats a one-line volatility rule. The negative result is the result.</p>
     <figure class="fig">
       <p class="axis-cap">Days in stress, 1 April 2002 to 8 September 2026. On the right of each row, the model's balanced accuracy.</p>
       <div class="chart" id="c-regime"></div>
@@ -184,9 +184,9 @@
   <div class="limits">
     <h3>What this does not show</h3>
     <ul>
-      <li>The test period holds two recessions only, 2008–09 and 2020. Re-estimated on 1926–2026, a reduced version, out of sample from 1937, recognises 6 recessions out of 14.</li>
+      <li>The test period holds two recessions only, 2008–09 and 2020. Re-estimated on 1926–2026, a reduced version, out of sample from 1937, recognises 6 recessions out of 14, no better than a volatility rule.</li>
       <li>The state changes only 13 times in 24 years: it enters stress late and stays in stress through much of the recoveries.</li>
-      <li>Beyond a past-volatility rule, the state adds 3.93 points of R² on forward volatility and nothing on forward returns. In a separate test on the S&amp;P 500, it adds 4.48 points beyond a volatility rank, but only 0.20, not significant, once the VIX is added.</li>
+      <li>Beyond a past-volatility rule, the state adds 3.93 points of R² on forward volatility and nothing on forward returns; the same audit finds that beyond the level of volatility, where the published test used its rank, it adds 0.9 point. In a separate test on the S&amp;P 500, it adds 4.48 points beyond a volatility rank, but only 0.20, not significant, once the VIX is added.</li>
     </ul>
   </div>
   <p class="src">Data: Yahoo Finance, FRED, ALFRED, Ken French's data library; recession months from the NBER. States and scores read from <span data-src="regime-lab">regime-lab</span>.</p>

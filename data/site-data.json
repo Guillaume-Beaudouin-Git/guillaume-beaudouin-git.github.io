@@ -19,8 +19,8 @@
    ]
   },
   "regime-lab": {
-   "commit": "7694705",
-   "date": "2026-11-13",
+   "commit": "341aa91",
+   "date": "2026-11-28",
    "files": [
     "docs/artifacts/etats_hors_echantillon.csv",
     "docs/artifacts/temoin_nber.txt"
