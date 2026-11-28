@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Guillaume Beaudouin · energy, carbon, regimes and rates</title>
+<meta name="description" content="Master's student in economic and financial engineering at Université de Rennes. Five research projects on energy and carbon markets, market regimes, sovereign spreads and systematic trading, each with its result files and the limits of what it shows.">
+<link rel="canonical" href="https://guillaume-beaudouin-git.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guillaume-beaudouin-git.github.io/">
+<meta property="og:title" content="Guillaume Beaudouin · energy, carbon, regimes and rates">
+<meta property="og:description" content="Five research projects, each with its result files and the limits of what it shows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5fa8'/%3E%3Cpath d='M6 22l6-5 5 3 9-11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+<div class="page">
+
+<header class="top">
+  <h1>Guillaume Beaudouin</h1>
+  <p class="intro">Master's student in economic and financial engineering at Université de Rennes, working on energy and carbon markets, market regimes and systematic trading research.</p>
+  <p class="avail"><strong>Available</strong> from 22 February 2027 for a six-month end-of-studies internship, in France or abroad.</p>
+  <p class="links">
+    <a href="https://github.com/Guillaume-Beaudouin-Git">GitHub</a>
+    <a href="https://www.linkedin.com/in/guillaume-beaudouin-b44846230/">LinkedIn</a>
+  </p>
+  <nav aria-label="Projects">
+    <ul class="jump">
+      <li><a href="#electricity">Electricity</a></li>
+      <li><a href="#carbon">Carbon auctions</a></li>
+      <li><a href="#regimes">Market regimes</a></li>
+      <li><a href="#oat-bund">OAT–Bund spread</a></li>
+      <li><a href="#trading">Trading research</a></li>
+    </ul>
+  </nav>
+  <p class="howto">Five projects, each with its result and its limits. The charts are drawn from the result files published in each repository: hover, tap, or use the arrow keys to read a value.</p>
+  <noscript><p class="howto">The charts need JavaScript. The text and the links to the repositories work without it.</p></noscript>
+</header>
+
+<main id="work">
+
+<!-- Electricity -->
+<section class="study" id="electricity" aria-labelledby="t-electricity">
+  <div class="study-head">
+    <p class="theme">Energy and carbon</p>
+    <h2 id="t-electricity">French electricity: demand, temperature, and a battery on the day-ahead market</h2>
+    <p class="repo"><a href="https://github.com/Guillaume-Beaudouin-Git/electricite-france">electricite-france</a> · in French, with an English summary</p>
+  </div>
+
+  <div class="block">
+    <h3>Demand follows the cold</h3>
+    <p>A linear model of daily consumption on heating and cooling degree-days, the day of the week, public holidays, August and the year-end, fitted on 2013–2021, has an R² of 0.93. Each degree of cold below 15 °C adds 2.34 GW of consumption.</p>
+    <figure class="fig">
+      <div class="ctl">
+        <label>Temperature <input type="range" id="i-temp" min="-2" max="28" step="0.5" value="3"></label>
+        <label>Day
+          <select id="i-day">
+            <option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option>
+            <option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option>
+          </select>
+        </label>
+      </div>
+      <p class="axis-cap">Modelled average consumption over the day, GW, against the day's mean temperature across eight large French cities, °C</p>
+      <div class="chart" id="c-temp"></div>
+      <p class="readout" id="r-temp" aria-live="polite"></p>
+      <figcaption>The fitted model's response for a day that is neither a public holiday, nor in August, nor at the year-end. It is a line read off the coefficients, not a set of observations.</figcaption>
+    </figure>
+  </div>
+
+  <div class="block">
+    <h3>Out of sample, year by year</h3>
+    <p>Re-fitted each year on the previous years only, the model keeps its yearly mean error (its bias) between −1.0% and +0.1% from 2016 to 2019, for a mean absolute daily error of 3.4 to 3.6%. From 2022 to 2024, consumption runs 3 to 6% below what the model predicts.</p>
+    <figure class="fig">
+      <div class="ctl">
+        <span class="seg" id="s-walk">
+          <button type="button" data-k="bias" aria-pressed="true">Mean error</button>
+          <button type="button" data-k="mae" aria-pressed="false">Mean absolute daily error</button>
+        </span>
+      </div>
+      <p class="axis-cap" id="a-walk">Mean error by year (actual minus model), % of the model's prediction</p>
+      <div class="chart" id="c-walk"></div>
+      <p class="readout" id="r-walk" aria-live="polite"></p>
+      <figcaption>The model is given each day's observed temperature: these are the errors of the model, not of a forecast made the day before. In 2020 and 2021 it overestimates consumption (lockdowns and curfews).</figcaption>
+    </figure>
+  </div>
+
+  <div class="block">
+    <h3>A battery that does not know tomorrow's prices</h3>
+    <p>A 1 MW / 2 MWh battery, 88% round-trip efficiency, at most one cycle a day, on the French day-ahead market from 5 January 2015 to 20 November 2026. Planning on the previous seven days' average prices captures 84% of the perfect-foresight revenue; planning on the previous day's prices, 77%.</p>
+    <figure class="fig">
+      <div class="ctl">
+        <span>Plan on</span>
+        <span class="seg" id="s-bat">
+          <button type="button" data-k="s7" aria-pressed="true">the last seven days’ average</button>
+          <button type="button" data-k="s1" aria-pressed="false">the previous day</button>
+        </span>
+      </div>
+      <p class="axis-cap">Share of the perfect-foresight revenue captured, by year</p>
+      <div class="chart" id="c-bat"></div>
+      <div class="legend"><span><i class="sw dash"></i><span id="l-bat">All years: 84%</span></span></div>
+      <p class="readout" id="r-bat" aria-live="polite"></p>
+      <figcaption>2015 starts on 5 January and 2026 stops on 20 November. Prices are hourly until 30 September 2025 and quarter-hourly after, so the end of 2025 and 2026 are not on the same step as the earlier years.</figcaption>
+    </figure>
+  </div>
+
+  <div class="limits">
+    <h3>What this does not show</h3>
+    <ul>
+      <li>Temperature is the simple average of eight large French cities, not weighted by population. The demand model has neither prices nor a trend, on purpose: it shows what weather and the calendar explain alone, and it cannot anticipate a change in behaviour.</li>
+      <li>The battery trades on the day-ahead market only, as a price-taker, with no grid or market fees and no ageing cost. Each day is optimised on its own, starting from an empty battery. The revenues are those of that setting.</li>
+      <li>For a battery that commits the day before to a fixed schedule, the gap to perfect foresight bounds what a better forecast could add. Price-dependent bids could recover part of that gap without a better forecast; the project does not measure it.</li>
+    </ul>
+  </div>
+  <p class="src">Data: RTE éCO2mix via ODRE (Licence Ouverte); Open-Meteo (CC BY 4.0); Energy-Charts by Fraunhofer ISE, from Bundesnetzagentur / SMARD (CC BY 4.0). Results read from <span data-src="electricite-france">electricite-france</span>.</p>
+</section>
+
+<!-- Carbon -->
+<section class="study" id="carbon" aria-labelledby="t-carbon">
+  <div class="study-head">
+    <p class="theme">Energy and carbon</p>
+    <h2 id="t-carbon">EU carbon auctions: supply, demand, and a test of the cover ratio</h2>
+    <p class="repo"><a href="https://github.com/Guillaume-Beaudouin-Git/encheres-carbone">encheres-carbone</a> · in English</p>
+  </div>
+
+  <div class="block">
+    <h3>Demand at the auctions, year by year</h3>
+    <p>2,876 auctions of EU allowances held on EEX between 7 January 2013 and 20 November 2026. The median cover ratio, total bids over the volume offered, peaks at 5.20 in 2014 and falls to 1.57 in 2026. On the supply side, the volume auctioned there falls by 35% in 2014, the first year of backloading, and by 28% in 2019, the first year of the Market Stability Reserve.</p>
+    <figure class="fig">
+      <p class="axis-cap">Cover ratio by year</p>
+      <div class="chart" id="c-carb"></div>
+      <div class="legend"><span><i class="sw acc"></i>Median</span><span><i class="sw box"></i>Range holding half of the auctions</span></div>
+      <p class="readout" id="r-carb" aria-live="polite"></p>
+    </figure>
+  </div>
+
+  <div class="block">
+    <h3>Does the cover ratio predict prices?</h3>
+    <p>The question: does a low or high cover ratio announce the change in the clearing price over the next auctions? The variant was chosen on 2014–2020 and judged once on 2021–2026. The out-of-sample test finds no evidence that it does (t = 0.92, p = 0.36).</p>
+  </div>
+
+  <div class="limits">
+    <h3>What this does not show</h3>
+    <ul>
+      <li>The cover ratio divides by the volume offered, which policy sets: the same bids give a higher ratio when less is offered. Its peak, 2014, is the full year with the smallest volume offered.</li>
+      <li>The changes in volume are described, not decomposed into backloading, reserve intake or other policy decisions.</li>
+      <li>EEX runs the common auction platform and the auctions of Germany, Poland and Northern Ireland; auctions held on other platforms are not in these files. 2026 stops on 20 November.</li>
+    </ul>
+  </div>
+  <p class="src">Source: EEX AG, EUA primary auction reports; author's calculations. © EEX AG. Only yearly aggregates are shown, for non-commercial research. Results read from <span data-src="encheres-carbone">encheres-carbone</span>.</p>
+</section>
+
+<!-- Regimes -->
+<section class="study" id="regimes" aria-labelledby="t-regimes">
+  <div class="study-head">
+    <p class="theme">Macro and regimes</p>
+    <h2 id="t-regimes">Market regimes: a classifier that sees recessions, not returns</h2>
+    <p class="repo"><a href="https://github.com/Guillaume-Beaudouin-Git/regime-lab">regime-lab</a> · a Master's team project of two · in French, with an English overview</p>
+  </div>
+
+  <div class="block">
+    <p>Does a machine-learned regime model carry tradable information beyond a plain volatility measure? Five models are re-estimated 49 times walk-forward, under a point-in-time data contract, and label 6,377 out-of-sample days as calm or stress.</p>
+    <p>The Sparse Jump Model recognises NBER recessions with 93.2% balanced accuracy, against 84.0% for the best one-line volatility rule. It predicts volatility, not returns: none of the trading uses tested beats a one-line volatility rule. The negative result is the result.</p>
+    <figure class="fig">
+      <p class="axis-cap">Days in stress, 1 April 2002 to 8 September 2026. On the right of each row, the model's balanced accuracy.</p>
+      <div class="chart" id="c-regime"></div>
+      <div class="legend"><span><i class="sw run"></i>Stress, selected model</span><span><i class="sw rec"></i>NBER recession</span></div>
+      <p class="readout" id="r-regime" aria-live="polite"></p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Balanced accuracy</th><th scope="col">Recession days flagged</th><th scope="col">Other days left calm</th><th scope="col">Days in stress</th><th scope="col">Switches per year</th></tr></thead>
+          <tbody id="t-regime"></tbody>
+        </table>
+      </div>
+      <figcaption>Select a model in the table to highlight its row. Balanced accuracy is the mean of the next two columns. The one-line rules use the 21-session realised volatility of the S&amp;P 500.</figcaption>
+    </figure>
+  </div>
+
+  <div class="limits">
+    <h3>What this does not show</h3>
+    <ul>
+      <li>The test period holds two recessions only, 2008–09 and 2020. Re-estimated on 1926–2026, a reduced version, out of sample from 1937, recognises 6 recessions out of 14.</li>
+      <li>The state changes only 13 times in 24 years: it enters stress late and stays in stress through much of the recoveries.</li>
+      <li>Beyond a past-volatility rule, the state adds 3.93 points of R² on forward volatility and nothing on forward returns. In a separate test on the S&amp;P 500, it adds 4.48 points beyond a volatility rank, but only 0.20, not significant, once the VIX is added.</li>
+    </ul>
+  </div>
+  <p class="src">Data: Yahoo Finance, FRED, ALFRED, Ken French's data library; recession months from the NBER. States and scores read from <span data-src="regime-lab">regime-lab</span>.</p>
+</section>
+
+<!-- OAT-Bund -->
+<section class="study" id="oat-bund" aria-labelledby="t-oat">
+  <div class="study-head">
+    <p class="theme">Rates and sovereign</p>
+    <h2 id="t-oat">The OAT–Bund spread: the part specific to France</h2>
+    <p class="repo"><a href="https://github.com/Guillaume-Beaudouin-Git/ecart-oat-bund">ecart-oat-bund</a> · in French, with an English summary</p>
+  </div>
+
+  <div class="block">
+    <p>The whole 96 bp rise in the 10-year OAT–Bund spread between May 2024 and October 2026 (from 51 to 147 bp, monthly averages) is specific to France: 100 bp [73; 126]. Had France followed its peers, the spread would have fallen by 3 bp.</p>
+    <p>The French part is the gap between the observed spread and the one France would have had by following eight euro-area peers, whose GDP-weighted spread to Germany serves as the common factor.</p>
+    <figure class="fig">
+      <div class="ctl">
+        <label><input type="checkbox" id="i-fr" checked> Show the part specific to France</label>
+      </div>
+      <p class="axis-cap">Change in the spread since May 2024, basis points</p>
+      <div class="chart" id="c-oat"></div>
+      <div class="legend"><span><i class="sw"></i>Observed change</span><span><i class="sw acc"></i>Specific to France</span><span><i class="sw box"></i>95% interval under the model's assumptions</span></div>
+      <p class="readout" id="r-oat" aria-live="polite"></p>
+    </figure>
+  </div>
+
+  <div class="limits">
+    <h3>What this does not show</h3>
+    <ul>
+      <li>The counterfactual is an assumption: that France would have followed its peers with its 2019–2024 sensitivity and no drift of its own. No robustness variant tests it. Before May 2024 the French spread was already rising 0.48 bp a month faster than the model explained; continued, that drift would account for 14 bp of the 100.</li>
+      <li>The interval is nominal: 95% under the model's assumptions, including a constant residual variance. Longer estimation windows widen it to [59; 140] and [52; 147].</li>
+      <li>More than half of the French part came in September and October 2026, and the October French yield has not been checked against a daily source.</li>
+      <li>It is a lower bound if French stress spilled over to the peers, and it is not a pure default premium.</li>
+      <li>The plan was committed before the decomposition, with the raw spreads already seen: a commitment, not a proof.</li>
+    </ul>
+  </div>
+  <p class="src">Source: Eurostat, long-term interest rates for convergence purposes; author's calculations. Results read from <span data-src="ecart-oat-bund">ecart-oat-bund</span>.</p>
+</section>
+
+<!-- Trading -->
+<section class="study" id="trading" aria-labelledby="t-trading">
+  <div class="study-head">
+    <p class="theme">Systematic research</p>
+    <h2 id="t-trading">Trading research, from hypothesis to verdict</h2>
+    <p class="repo"><a href="https://github.com/Guillaume-Beaudouin-Git/proof-of-edge">proof-of-edge</a> · in English; three studies are French originals with an English README</p>
+  </div>
+  <div class="block">
+    <blockquote>A strategy is guilty until proven innocent, and most of them stay guilty.</blockquote>
+    <p>Nine complete studies, each with its results and its verdict, its pre-registration where one was written, and its code where the code is self-contained; and the self-reported record of an automated FTMO account (simulated capital, real payouts). The account is small and so are the returns: the pipeline's first job is to falsify.</p>
+    <p class="links">
+      <a href="https://github.com/Guillaume-Beaudouin-Git/proof-of-edge">The studies and their verdicts</a>
+      <a href="https://guillaume-beaudouin-git.github.io/proof-of-edge/live/">The live record</a>
+      <a href="https://github.com/Guillaume-Beaudouin-Git/research-archive">The full working history</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><strong>How I work.</strong> I create and manage AI coding agents that write and review the code; I set the objective and the validation rules, and decide what is kept. Each repository says how it was built.</p>
+  <p class="small">This page is static: no cookie, no tracker, nothing loaded from a third party. Its numbers are copied from the repositories by a script, at the commits given under each project, and were last rebuilt on <span id="built">28 November 2026</span>. <a href="https://github.com/Guillaume-Beaudouin-Git/guillaume-beaudouin-git.github.io">Source of this page</a>.</p>
+</footer>
+
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
